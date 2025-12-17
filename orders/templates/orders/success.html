@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Order placed</h1>
+<p>Order number: <strong>{{ order.order_number }}</strong></p>
+<p>Amount: <strong>KES {{ order.total_amount }}</strong></p>
+<p>Status: <strong>{{ order.get_status_display }}</strong></p>
+
+{% if mpesa_resp %}
+  <h3>M-Pesa response</h3>
+  <pre>{{ mpesa_resp|safe }}</pre>
+{% else %}
+  <p>Your STK Push will be initiated shortly (or is pending).</p>
+{% endif %}
+
+<p><a href="{% url 'orders:track' order.order_number %}">Track order</a></p>
+{% endblock %}

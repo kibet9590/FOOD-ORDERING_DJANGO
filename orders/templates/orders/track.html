@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Track Order {{ order.order_number }}</h1>
+<p>Status: <strong>{{ order.get_status_display }}</strong></p>
+
+<h3>Items</h3>
+<ul>
+  {% for it in order.items.all %}
+    <li>{{ it.name }} x {{ it.quantity }} — KES {{ it.price }}</li>
+  {% endfor %}
+</ul>
+
+{% if order.status == "PAID" %}
+  <p>Your order is paid and will be prepared shortly.</p>
+{% endif %}
+{% endblock %}

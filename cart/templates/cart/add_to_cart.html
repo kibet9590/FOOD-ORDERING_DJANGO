@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Add to Cart{% endblock %}
+
+{% block content %}
+
+<div class="add-cart-wrapper">
+
+    <div class="item-box">
+        <img src="{{ item.image.url }}" class="item-img" alt="{{ item.name }}">
+
+        <div class="item-info">
+            <h2>{{ item.name }}</h2>
+            <p class="price">Ksh {{ item.price }}</p>
+            <p class="desc">{{ item.description }}</p>
+        </div>
+    </div>
+
+    <form method="POST" class="add-cart-form">
+        {% csrf_token %}
+
+        <label>Quantity</label>
+        {{ form.quantity }}
+
+        <button type="submit" class="btn-primary">Add to Cart</button>
+    </form>
+
+    <a href="{% url 'menu:item_detail' item.id %}" class="back-link">← Back to Item</a>
+
+</div>
+
+{% endblock %}

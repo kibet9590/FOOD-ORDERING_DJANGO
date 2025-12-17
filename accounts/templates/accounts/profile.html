@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+  <h2>Your profile</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div>
+      <label>Username</label><br>
+      <input type="text" value="{{ user_obj.username }}" disabled>
+    </div>
+    <div>
+      <label>First name</label><br>
+      <input type="text" name="first_name" value="{{ user_obj.first_name }}">
+    </div>
+    <div>
+      <label>Last name</label><br>
+      <input type="text" name="last_name" value="{{ user_obj.last_name }}">
+    </div>
+    <div>
+      <label>Email</label><br>
+      <input type="email" name="email" value="{{ user_obj.email }}">
+    </div>
+
+    <h3>Contact</h3>
+    {{ form.non_field_errors }}
+    <div>
+      <label>Phone</label><br>
+      {{ form.phone }}
+      {{ form.phone.errors }}
+    </div>
+    <div>
+      <label>Location</label><br>
+      {{ form.location }}
+      {{ form.location.errors }}
+    </div>
+    <button type="submit">Save profile</button>
+  </form>
+</div>
+{% endblock %}

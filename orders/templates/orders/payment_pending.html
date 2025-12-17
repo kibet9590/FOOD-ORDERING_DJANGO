@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="payment-pending">
+    <h2>Waiting for Payment</h2>
+    <p>Order <strong>{{ order.order_number }}</strong></p>
+    <p>Please complete the payment on your phone.</p>
+
+    <div class="loader"></div>
+
+    <p>Status: <strong id="order-status">{{ order.status }}</strong></p>
+</div>
+
+<script>
+    const orderId = "{{ order.id }}";
+
+    // Poll backend every 5 seconds
+    const pollInterval = 5000;
+
+    async function checkPaymentStatus() {
+        try {
+            const response = await fetch(`/orders/status/${orderId}/`);
+            const data = await response.json();
+
+            document.getElementById("order-status").innerText = data.status;
+
+            if (data.status === "PAID") {
+                // Redirect to success page when payment is confirmed
+                window.location.href = `/orders/success/${orderId}/`;
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    setInterval(checkPaymentStatus, pollInterval);
+</script>
+{% endblock %}

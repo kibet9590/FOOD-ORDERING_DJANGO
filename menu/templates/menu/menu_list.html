@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="menu-page">
+    <h2 class="menu-title">Our Menu</h2>
+
+    {% for category in categories %}
+
+        <h3 class="category-title" style="color: #ff6b35">{{ category.name }}</h3>
+
+        <div class="menu-grid">
+            {% for item in category.items.all %}
+                <div class="menu-card">
+                    <div class="menu-image">
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                    </div>
+
+                    <div class="menu-info">
+                        <h4>{{ item.name }}</h4>
+                        <p class="price">Ksh {{ item.price }}</p>
+                    </div>
+
+                    <div class="menu-actions">
+                        <a href="{% url 'menu:item_detail' item.id %}" class="btn btn-outline">
+                            View
+                        </a>
+                        <a href="{% url 'cart:add_to_cart' item.id %}" class="btn btn-primary">
+                            Add to Cart
+                        </a>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="empty-text">No items in this category.</p>
+            {% endfor %}
+        </div>
+    {% endfor %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home - Food Ordering{% endblock %}
+
+{% block content %}
+    <section class="hero-full">
+    <div class="home-hero">
+
+    <!-- Background Carousel -->
+    <div class="hero-carousel">
+        <img src="{% static 'images/hero1.png' %}" class="hero-slide active">
+        <img src="{% static 'images/hero2.png' %}" class="hero-slide">
+        <img src="{% static 'images/hero3.png' %}" class="hero-slide">
+    </div>
+
+    <!-- Overlay -->
+    <div class="hero-overlay"></div>
+
+    <!-- Content -->
+    <div class="home-hero-content">
+        <h1 class="home-hero-title">Welcome to FoodOrdering</h1>
+        <p class="home-hero-subtitle">
+            Order your favorite meals, drinks, and snacks online.
+        </p>
+        <a href="{% url 'menu:menu_list' %}" class="home-hero-btn">
+            View Menu
+        </a>
+       </div>
+      </div>
+    </section>
+    <section id="why-us" class="why-us section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Why Us</h2>
+        <div><span>Why choose</span> <span class="description-title">Our Restaurant</span></div>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-item">
+              <span>01</span>
+              <h4><a href="" class="stretched-link">Fresh Ingredients</a></h4>
+              <p>We use only the freshest, locally sourced ingredients to create meals that are both delicious and healthy.</p>
+            </div>
+          </div><!-- Card Item -->
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-item">
+              <span>02</span>
+              <h4><a href="" class="stretched-link">Fast & Reliable Service</a></h4>
+              <p>Our team ensures quick and reliable service so that your food arrives hot and on time every single time.</p>
+            </div>
+          </div><!-- Card Item -->
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-item">
+              <span>03</span>
+              <h4><a href="" class="stretched-link">Customer Satisfaction</a></h4>
+              <p>We value our customers and strive to make every dining experience enjoyable and memorable.</p>
+            </div>
+          </div><!-- Card Item -->
+
+        </div>
+
+      </div>
+
+    </section>
+<h2 class="menu-title">Categories</h2>
+
+<div class="menu-grid">
+    {% for category in categories %}
+        <div class="menu-card category-card">
+            <div class="menu-info">
+                <h4>{{ category.name }}</h4>
+            </div>
+
+            <div class="menu-actions">
+                <a href="{% url 'menu:menu_list' %}?category={{ category.id }}"
+                   class="btn btn-primary">
+                    View Items
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <p class="empty-text">No categories available at the moment.</p>
+    {% endfor %}
+</div>
+
+<h2 class="menu-title">Featured Items</h2>
+
+<div class="menu-grid">
+    {% for item in featured_items %}
+        <div class="menu-card">
+            <div class="menu-image">
+                <img src="{{ item.image.url }}" alt="{{ item.name }}">
+            </div>
+
+            <div class="menu-info">
+                <h4>{{ item.name }}</h4>
+                <p class="price">KSh {{ item.price }}</p>
+            </div>
+
+            <div class="menu-actions">
+                <a href="{% url 'menu:item_detail' item.id %}" class="btn btn-outline">
+                    View
+                </a>
+
+                <a href="{% url 'cart:add_to_cart' item.id %}" class="btn btn-primary">
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <p class="empty-text">No featured items available.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+{#<h2>Categories</h2>#}
+{#<div class="menu-grid">#}
+{#    {% for category in categories %}#}
+{#    <div class="menu-card">#}
+{#        <h3>{{ category.name }}</h3>#}
+{#        <a href="{% url 'menu:menu_list' %}?category={{ category.id }}" class="btn btn-success">View Items</a>#}
+{#    </div>#}
+{#    {% empty %}#}
+{#    <p>No categories available at the moment.</p>#}
+{#    {% endfor %}#}
+{#</div>#}
+{##}
+{#<h2 class="section-title">Featured Items</h2>#}
+{##}
+{#<div class="featured-grid">#}
+{#    {% for item in featured_items %}#}
+{#        <div class="featured-card">#}
+{#            <div class="featured-img-wrap">#}
+{#                <img src="{{ item.image.url }}" alt="{{ item.name }}">#}
+{#            </div>#}
+{##}
+{#            <div class="featured-content">#}
+{#                <h3>{{ item.name }}</h3>#}
+{#                <p class="price">KSh {{ item.price }}</p>#}
+{##}
+{#                <a href="{% url 'menu:item_detail' item.id %}" class="btn btn-view">#}
+{#                    View Details#}
+{#                </a>#}
+{##}
+{#                <a href="{% url 'cart:add_to_cart' item.id %}" class="btn btn-add">#}
+{#                    Add to Cart#}
+{#                </a>#}
+{#            </div>#}
+{#        </div>#}
+{#    {% empty %}#}
+{#        <p>No featured items available.</p>#}
+{#    {% endfor %}#}
+{#</div>#}
+{##}
+{#{% endblock %}#}
+
+{#<h2>Featured Items</h2>#}
+{#<div class="menu-grid">#}
+{#    {% for item in featured_items %}#}
+{#    <div class="menu-card">#}
+{#        <img src="{{ item.image.url }}" alt="{{ item.name }}">#}
+{#        <h3>{{ item.name }}</h3>#}
+{#        <p>{{ item.description|truncatewords:10 }}</p>#}
+{#        <p><strong>KES {{ item.price }}</strong></p>#}
+{#        <a href="{% url 'cart:add_to_cart' item.id %}" class="btn btn-primary">Add to Cart</a>#}
+{#    </div>#}
+{#    {% empty %}#}
+{#    <p>No featured items available at the moment.</p>#}
+{#    {% endfor %}#}
+{#</div>#}
+{#{% endblock %}#}
+
+
+
+
+{#{% extends "base.html" %}#}
+{#{% load statics %}#}
+{#{% block content %}#}
+{##}
+{#<div class="hero">#}
+{#    <h1>Welcome to Our Food Ordering System</h1>#}
+{#    <p>Delicious meals delivered to your doorstep.</p>#}
+{#    <a href="{% url 'menu:menu' %}" class="btn">Order Now</a>#}
+{#</div>#}
+{##}
+{#<h2>Featured Items</h2>#}
+{#<div class="menu-grid">#}
+{#    {% for item in items %}#}
+{#    <div class="menu-card">#}
+{#        <img src="{{ item.image.url }}" alt="{{ item.name }}" />#}
+{#        <h3>{{ item.name }}</h3>#}
+{#        <p>Ksh {{ item.price }}</p>#}
+{#        <a href="{% url 'menu:item_detail' item.id %}">View</a>#}
+{#    </div>#}
+{#    {% empty %}#}
+{#    <p>No items available.</p>#}
+{#    {% endfor %}#}
+{#</div>#}
+{##}
+{#<h2>Categories</h2>#}
+{#<ul class="category-list">#}
+{#    {% for category in categories %}#}
+{#    <li>{{ category.name }}</li>#}
+{#    {% endfor %}#}
+{#</ul>#}
+{##}
+{#{% endblock %}#}
+{#<div class="home-hero">#}
+{#    <div class="home-hero-content">#}
+{#        <h1 class="home-hero-title">Welcome to FoodOrdering</h1>#}
+{#        <p class="home-hero-subtitle">#}
+{#            Order your favorite meals, drinks, and snacks online.#}
+{#        </p>#}
+{##}
+{#        <a href="{% url 'menu:menu_list' %}" class="home-hero-btn">#}
+{#            View Menu#}
+{#        </a>#}
+{#    </div>#}
+{#</div>#}

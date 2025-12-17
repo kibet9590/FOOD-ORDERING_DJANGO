@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Payment Successful ✅</h2>
+<p>Order <strong>{{ order.order_number }}</strong> has been paid successfully.</p>
+<a href="{% url 'menu:menu' %}" class="btn btn-primary">Return to Menu</a>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="checkout-container">
+<h1>Checkout</h1>
+
+{% if items %}
+
+<form method="post" action="{% url 'orders:create' %}">
+  {% csrf_token %}
+  <label for="phone">Phone (e.g. 2547XXXXXXXX)</label><br>
+  <input name="phone" id="phone" value="{{ phone }}" required><br>
+
+  <label for="location">Delivery location</label><br>
+  <input name="location" id="location" value="{{ location }}"><br>
+
+  <h3>Order Summary</h3>
+  <ul>
+    {% for ci in items %}
+      <li>
+        {% if ci.menu_item %}{{ ci.menu_item.name }}{% elif ci.item %}{{ ci.item.name }}{% else %}{{ ci }}{% endif %}
+        x {{ ci.quantity }}
+      </li>
+    {% endfor %}
+  </ul>
+  <p><strong>Total: KES {{ total }}</strong></p>
+
+  <button type="submit">Pay with M-Pesa (STK Push)</button>
+</form>
+    </div>
+{% else %}
+<p>Your cart is empty. <a href="{% url 'menu:menu' %}">Browse menu</a></p>
+{% endif %}
+{% endblock %}
